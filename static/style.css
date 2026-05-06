@@ -1,0 +1,281 @@
+:root {
+    --primary: #010101;
+    --primary-hover: #2b2a2d;
+    --bg-gradient: linear-gradient(135deg, #1a1a1a 0%, #c3cfe2 100%);
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --white: #ffffff;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-main);
+}
+
+.main-wrapper {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    background: var(--white);
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Formulário */
+.todo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.icon-input {
+    position: absolute;
+    left: 16px;
+    color: var(--text-muted);
+}
+
+input {
+    width: 100%;
+    padding: 14px 14px 14px 45px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: var(--primary-hover);
+}
+
+/* Lista */
+ul {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: #f9fafb;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid transparent;
+}
+
+.task-item:hover {
+    transform: translateX(5px);
+    background: white;
+    border-color: #e5e7eb;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+}
+
+.task-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bullet {
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+}
+
+.delete-link {
+    color: #ef4444;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.delete-link:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Adicione ou ajuste estas regras */
+.todo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Mais espaço entre os campos */
+}
+
+.input-group input {
+    cursor: pointer;
+}
+
+small {
+    display: block;
+    margin-top: 4px;
+}
+
+.input-row {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+@media (max-width: 400px) {
+    .input-row {
+        flex-direction: column;
+    }
+}
+
+/* Fundo da tela de início */
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #1a1a1a; /* Tom escuro elegante */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+/* Container do texto */
+.logo-container {
+    text-align: center;
+}
+
+/* Efeito no Título */
+.logo-text {
+    font-size: 4rem;
+    color: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+    letter-spacing: 5px;
+    margin: 0;
+    text-transform: uppercase;
+    animation: fadeInGlow 2s ease-out forwards;
+}
+
+/* Efeito no Subtítulo */
+.subtitle {
+    color: #6b7280;
+    font-size: 1.2rem;
+    margin-top: 10px;
+    opacity: 0;
+    animation: slideUp 1.5s ease-out 0.5s forwards;
+}
+
+/* Animação de Brilho e Surgimento */
+@keyframes fadeInGlow {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+}
+
+/* Animação de Deslize */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Classe para esconder a tela após o carregamento */
+.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    /* Seus outros estilos aqui */
+}
+
+.task-actions a {
+    transition: transform 0.2s ease;
+}
+
+.task-actions a:hover {
+    transform: scale(1.2);
+}
+
+/* No seu style.css */
+.hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none; 
+}
